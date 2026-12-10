@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite simple undirected graph on $m$ vertices, with adjacency matrix $A$, and let $v$ be a vertex of $G$.",
+      "id": "finite-simple-graph",
+      "lean_fragment": "∀ (m n : ℕ) (g : SimpleGraph (Fin m)) [DecidableRel g.Adj]\n    (v : Fin m) (ρ : Equiv.Perm (Fin n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $\\lambda\\in\\mathbb{R}$ and complex vector $x$ satisfying $Ax=\\lambda x$ and $x_v\\ne 0$, we have $\\lambda\\in\\mathbb{Z}$.",
+      "id": "integral-adjacency-support",
+      "lean_fragment": "∀ (l : ℝ) (x : Fin m → ℂ), g.adjMatrix ℂ *ᵥ x = (l : ℂ) • x →\n    x v ≠ 0 → ∃ z : ℤ, l = z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n$ be a positive integer divisible by $4$, and let $\\rho$ be any fixed-point-free involutive permutation of the $n$ clone indices.",
+      "id": "positive-multiple-and-involution",
+      "lean_fragment": "0 < n → 4 ∣ n →\n    (∀ j : Fin n, ρ (ρ j) = j) → (∀ j : Fin n, ρ j ≠ j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With vertices ordered by $(w,j)$, form the $n$-fold blow-up of $G$ and insert the same perfect matching $\\{\\{(w,j),(w,\\rho(j))\\}:j\\in\\{0,\\ldots,n-1\\}\\}$ in each clone set above $w\\in V(G)$. The resulting graph has adjacency matrix $H=A\\otimes J_n+I_m\\otimes P_\\rho$, where $J_n$ is the all-ones matrix and $P_\\rho$ is the permutation matrix of $\\rho$.",
+      "id": "uniform-matching-matrix",
+      "lean_fragment": "Matrix.kroneckerMap (· * ·) (g.adjMatrix ℂ) (Matrix.of fun _ _ => 1) +\n    Matrix.kroneckerMap (· * ·) 1 (ρ.permMatrix ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "More precisely, prove or disprove that for every clone index $j$,\n$$\\left|\\left(\\exp\\!\\left(i\\frac{\\pi}{2}H\\right)\\right)_{(v,j),(v,\\rho(j))}\\right|^2=1.$$",
+      "id": "perfect-transfer",
+      "lean_fragment": "∀ j : Fin n,\n      Complex.normSq ((NormedSpace.exp ((((Real.pi / 2 : ℝ) : ℂ) * I) •\n        BlowUpMatchingAdjacencyTarget.blowUpMatching g n ρ)) (v, j) (v, ρ j)) = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-16c1a90c09d6fdcd41bd7f871b4dfcc7df2aa750",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target formalizes the construction recorded in issue #22707. Each clone set receives the same perfect matching, and integral adjacency support at a vertex guarantees transfer across its matching edges at time π/2.",
+      "credit": "Hermie Monterde, Hiranmoy Pal and Steve Kirkland posed the question and proved the Laplacian Theorem 10. TrureTuring’s fixed result proves the recorded adjacency construction.",
+      "motivation": "The final question in §11 asks whether a suitable matching can produce adjacency perfect state transfer in a blow-up when four divides the clone count.",
+      "statement": "Is it true that, under the stated assumptions, adjacency perfect state transfer always occurs at time $\\pi/2$ between the endpoints of every matching edge above $v$? More precisely, prove or disprove that for every clone index $j$,\n$$\\left|\\left(\\exp\\!\\left(i\\frac{\\pi}{2}H\\right)\\right)_{(v,j),(v,\\rho(j))}\\right|^2=1.$$\nThis is the uniform perfect-matching construction for the final question of §11 of the paper, using the adjacency eigenvalue support in place of the Laplacian eigenvalue support in Theorem 10.",
+      "title": "Monterde–Pal–Kirkland’s adjacency perfect state transfer question for uniform perfect matchings in blow-up graphs"
+    },
+    "zh": {
+      "contribution": "冻结命题形式化档案 #22707 登记的构造。在每个克隆集加入同一完美匹配时，所选顶点的邻接特征值支撑为整数足以保证其上方的匹配边在时刻 π/2 发生完美态转移。",
+      "credit": "Hermie Monterde、Hiranmoy Pal 和 Steve Kirkland 提出邻接问题并证明拉普拉斯情形的定理 10。TrureTuring 的固定声明证明档案中登记的邻接构造。",
+      "motivation": "第 11 节末问考察克隆数为 4 的倍数时，加入适当的匹配能否诱导邻接完美态转移。",
+      "statement": "在所述假设下，$v$ 上方每条匹配边的两个端点之间，是否总能在时刻 $\\pi/2$ 发生邻接矩阵意义下的完美态转移？具体而言，证明或否证对于每个克隆指标 $j$，\n$$\\left|\\left(\\exp\\!\\left(i\\frac{\\pi}{2}H\\right)\\right)_{(v,j),(v,\\rho(j))}\\right|^2=1.$$\n本题采用 TrureTuring 档案 #22707 对论文第 11 节最后一个开放提问所固定的解释。在每个克隆集中加入同一完美匹配，并以邻接特征值支撑对应定理 10 中的拉普拉斯特征值支撑。",
+      "title": "Monterde–Pal–Kirkland 关于膨胀图统一完美匹配诱导邻接完美态转移的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-015236-9636-BlowUpMatchingAdjacencyTransfer",
+  "review_scope": {
+    "boundary_cases": "A chosen v forces positive base order. The target explicitly excludes n = 0 and the first positive admissible n is 4. Fixed-point-freeness specifies distinct endpoints, and the target permits an isolated chosen vertex.",
+    "correspondence": {
+      "conclusion": "For every clone index, the adjacency propagator entry pairing that clone of v with its matched partner has squared modulus one at positive time π/2.",
+      "correspondence": "Hermitian eigenspaces give the equivalence of eigenprojection support and the nonzero-coordinate test. The coordinate swap preserves matrix entries after relabeling. Symmetry and unitarity of the propagator give the equivalence with the phase-vector form in equation (1).",
+      "definitions": "The blow-up adjacency from §2 is expressed in vertex-first coordinates. The repeated perfect matching is added via an identity Kronecker factor. The projection definition in §3 applies to adjacency eigenspaces in this reading.",
+      "hypotheses": "The selected vertex has integral adjacency eigenvalue support. The clone count is positive and divisible by four. The same arbitrary fixed-point-free involution is used in each clone set.",
+      "reviewer": "site-review-yuizuxfthcJeI-qeVOj6EBTusC3BHGbx3j2mfEpM-cY",
+      "scope": "This is the registered uniform perfect-matching instance of the paper’s appropriate-matching question, including disconnected base graphs as in the fixed result. The single-clone-set and unmatched-vertex clauses of a literal adjacency analogue, and the independent WHD question, are outside this target.",
+      "source_statement": "The final question of §11, printed and PDF p. 22, asks whether an appropriate matching makes the adjacency analogue of Theorem 10 possible when four divides the clone count. The reviewed statement uses the explicit construction registered in issue #22707."
+    },
+    "dependencies": "The frozen target imports Mathlib. The source comparison uses arXiv:2504.11585v1 §§1–3, Theorem 10 and §11, plus the construction in issue #22707. The separate proof reference is the fixed TrureTuring result at the revision recorded in the publication references.",
+    "domains": "Finite simple undirected graphs are indexed by Fin m, clone indices by Fin n, eigenvalues by ℝ, eigenvectors by ℂ-valued functions, and integral support by equality to a cast integer.",
+    "nonvacuity": "Use K₂ with either endpoint, n = 4, and ρ = (0 1)(2 3). This satisfies the graph, support, divisibility and matching conditions.",
+    "preparer": "site-publication-16c1a90c09d6fdcd41bd7f871b4dfcc7df2aa750",
+    "reviewer": "site-review-yuizuxfthcJeI-qeVOj6EBTusC3BHGbx3j2mfEpM-cY",
+    "source_sha256": "e3c69ddfe163db4a3f945d44ec9bc67b59abfe274b592dda64b94331cfcc8558",
+    "target_digest": "a58ad9ada018c6f477a3f12053486c31062ea3dd0e65e6a1a70f088056cf174a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hermie Monterde",
+      "Hiranmoy Pal",
+      "Steve Kirkland"
+    ],
+    "locator": "§11, Future work, p. 22 (printed and PDF), final question beginning “Lastly, we ask: does Theorem 10 hold for the adjacency case?” The referenced Laplacian Theorem 10 is in §10, p. 20.",
+    "path": "README.md",
+    "prior_credit": "Monterde, Pal and Kirkland prove Theorem 10 for the Laplacian Hamiltonian and pose the adjacency question in the final paragraph of §11. The TrureTuring declaration at the fixed revision proves the uniform perfect-matching construction in every clone set under integral adjacency support at the chosen vertex, as registered in issue #22707. The fixed declaration also permits disconnected base graphs. Its conclusion covers the matching edges above the chosen vertex. The single-clone-set insertion and periodicity of unmatched vertices in a literal adjacency analogue of Theorem 10 remain outside this declaration.",
+    "revision": "16c1a90c09d6fdcd41bd7f871b4dfcc7df2aa750",
+    "sha256": "e3c69ddfe163db4a3f945d44ec9bc67b59abfe274b592dda64b94331cfcc8558"
+  },
+  "source_digest": "e3c69ddfe163db4a3f945d44ec9bc67b59abfe274b592dda64b94331cfcc8558",
+  "sources": {
+    "README.md": {
+      "sha256": "e3c69ddfe163db4a3f945d44ec9bc67b59abfe274b592dda64b94331cfcc8558"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix Complex Finset\nopen scoped BigOperators Matrix.Norms.Operator\n\n/-- Integral adjacency eigenvalue support at a vertex. -/\ndef BlowUpMatchingAdjacencyTarget.IntegralSupport {m : ℕ} (g : SimpleGraph (Fin m))\n    [DecidableRel g.Adj] (v : Fin m) : Prop :=\n  ∀ (l : ℝ) (x : Fin m → ℂ), g.adjMatrix ℂ *ᵥ x = (l : ℂ) • x →\n    x v ≠ 0 → ∃ z : ℤ, l = z\n\n/-- The adjacency matrix after inserting the same perfect matching in every clone set. -/\nnoncomputable def BlowUpMatchingAdjacencyTarget.blowUpMatching {m : ℕ} (g : SimpleGraph (Fin m))\n    [DecidableRel g.Adj] (n : ℕ) (ρ : Equiv.Perm (Fin n)) :\n    Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ :=\n  Matrix.kroneckerMap (· * ·) (g.adjMatrix ℂ) (Matrix.of fun _ _ => 1) +\n    Matrix.kroneckerMap (· * ·) 1 (ρ.permMatrix ℂ)\n\n/-- Adjacency perfect state transfer at time π/2 along the matching above v. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m n : ℕ) (g : SimpleGraph (Fin m)) [DecidableRel g.Adj]\n    (v : Fin m) (ρ : Equiv.Perm (Fin n)),\n    0 < n → 4 ∣ n →\n    (∀ j : Fin n, ρ (ρ j) = j) → (∀ j : Fin n, ρ j ≠ j) →\n    BlowUpMatchingAdjacencyTarget.IntegralSupport g v →\n    ∀ j : Fin n,\n      Complex.normSq ((NormedSpace.exp ((((Real.pi / 2 : ℝ) : ℂ) * I) •\n        BlowUpMatchingAdjacencyTarget.blowUpMatching g n ρ)) (v, j) (v, ρ j)) = 1\n",
+    "state": "preparing",
+    "target_digest": "a58ad9ada018c6f477a3f12053486c31062ea3dd0e65e6a1a70f088056cf174a"
+  },
+  "target_id": "proposition"
+}
