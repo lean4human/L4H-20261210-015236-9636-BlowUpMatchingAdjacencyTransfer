@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty base graph has no v : Fin 0, so this universal statement has no transfer instance at that order.",
+      "clause": "finite-simple-graph",
+      "conclusion": "The transfer claim is at the clones of the selected v. The graph and vertex binders determine those clone endpoints.",
+      "definitions": "SimpleGraph (Fin m) encodes a finite undirected loopless graph on a labeled vertex set. Its complex adjacency matrix represents A.",
+      "dependencies": "The finite adjacency matrix comes from Mathlib SimpleGraph. Labeling a finite vertex set by Fin m is just a choice of coordinates.",
+      "hypotheses": "Membership of v in the base graph is expressed by v : Fin m. DecidableRel g.Adj supplies a decision procedure for the adjacency matrix.",
+      "nonvacuity": "Take the connected graph K₂ on Fin 2 with either endpoint as v. Its adjacency eigenvalues are the integers −1 and 1.",
+      "quantifiers": "The target universally binds the finite order m, the graph g, and the distinguished vertex v before the mathematical hypotheses.",
+      "scope_and_credit": "The paper sets connectedness for G in §1. The issue #22707 construction and the fixed declaration also allow disconnected base graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The nonzero coordinate excludes the zero vector and eigenvectors invisible at v. The predicate allows zero and negative integer eigenvalues.",
+      "clause": "integral-adjacency-support",
+      "conclusion": "The equality with an integer is the conclusion of the local support predicate. That predicate is a hypothesis of the transfer theorem.",
+      "definitions": "For a Hermitian adjacency matrix, the orthogonal eigenprojection E onto the eigenspace satisfies (E eᵥ)ᵥ = ∥E eᵥ∥². Conversely a nonzero xᵥ for x in that eigenspace implies E eᵥ is nonzero by self-adjointness of E.",
+      "dependencies": "The support comparison uses the spectral theorem for a finite Hermitian matrix and the base adjacency matrix provided by Mathlib.",
+      "hypotheses": "The two antecedents are the complex adjacency eigenvector equation and a nonzero coordinate at the selected vertex. The real parameter is cast to ℂ in the equation.",
+      "nonvacuity": "Both eigenvalues of K₂ are integral and both eigenspaces have vectors with nonzero coordinate at either endpoint.",
+      "quantifiers": "For every real eigenvalue candidate l and every complex vector x, the two antecedents force l to equal some integer z.",
+      "scope_and_credit": "The paper defines Laplacian eigenvalue support in §3. Applying its projection definition to adjacency is the reading recorded in issue #22707.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first possible positive clone count is four. At n = 0 the original blow-up count and the target positivity condition exclude a transfer instance.",
+      "clause": "positive-multiple-and-involution",
+      "conclusion": "Every j labels an endpoint and ρ j labels its distinct partner. Listing both indices of a pair repeats the same unordered edge.",
+      "definitions": "The map ρ is an Equiv.Perm. Its involution equation and pointwise inequality partition the clone indices into pairs of distinct indices.",
+      "dependencies": "Natural-number divisibility interprets the paper’s congruence on positive clone counts. Fin n represents the chosen clone labels.",
+      "hypotheses": "The group of antecedents explicitly requires positivity, divisibility by four, involutivity and absence of fixed points.",
+      "nonvacuity": "At n = 4 the permutation swapping 0 with 1 and 2 with 3 is a fixed-point-free involution and the divisor condition holds.",
+      "quantifiers": "The clone count and the arbitrary permutation are universally quantified. Each involution and fixed-point condition ranges over all of Fin n.",
+      "scope_and_credit": "Positive multiplicity divisible by four comes from the paper’s last question and Theorem 10. Universal choice of a pairing is within the archive construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coordinate swap from the paper’s clone-first indexing carries Jₙ ⊗ A to A ⊗ Jₙ. The inverse permutation convention agrees with ρ by involutivity.",
+      "clause": "uniform-matching-matrix",
+      "conclusion": "The Hamiltonian in the conclusion is the adjacency matrix of the full blow-up with uniform insertion. Its dimensions are indexed by Fin m × Fin n.",
+      "definitions": "The first Kronecker factor pair gives the blow-up adjacency in vertex-first order. The second pair is the order-m identity times the order-n permutation matrix.",
+      "dependencies": "Matrix.kroneckerMap with multiplication builds the Kronecker product. The matrix literal 1 in the second term represents the identity.",
+      "hypotheses": "The loopless base graph has zero diagonal clone blocks before insertion. The fixed-point-free involution contributes a symmetric zero-diagonal matching block.",
+      "nonvacuity": "For the graph K₂ and four clones, the off-diagonal blocks are J₄ and the two diagonal blocks encode the same two disjoint edges.",
+      "quantifiers": "For each choice of g, n and one ρ, the same ρ determines the permutation matrix in every diagonal clone block.",
+      "scope_and_credit": "The paper defines the unperturbed blow-up in §2. The repeated perfect-matching block is the construction fixed in issue #22707 and the cited upstream declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is a distinct partner at each j. The pairing fills each clone set, and the frozen assertion makes its transfer claim only above the selected v.",
+      "clause": "perfect-transfer",
+      "conclusion": "The equality specifies probability one from one matching endpoint to the other at π/2. Symmetry of H gives symmetry of the exponential, aligning the two index conventions.",
+      "definitions": "Complex.normSq is squared complex modulus. NormedSpace.exp is the matrix exponential of H scaled by i times the positive real time π/2.",
+      "dependencies": "A real symmetric adjacency Hamiltonian is Hermitian, so its positive-time exponential with i is unitary. A unit-modulus entry fills the norm of its column and yields the phase form of equation (1).",
+      "hypotheses": "The conclusion uses exactly the preceding positivity, divisibility, pairing and local integrality hypotheses on the adjacency Hamiltonian.",
+      "nonvacuity": "With K₂ and four clones, the hypotheses are realized and j = 0 supplies the distinct endpoints (v,0) and (v,1).",
+      "quantifiers": "The transfer conclusion holds for every clone index j after the graph, vertex, pairing and hypotheses have been fixed.",
+      "scope_and_credit": "The paper poses adjacency transfer in §11, after proving the Laplacian result in Theorem 10. TrureTuring proves the affirmative direction for the recorded uniform construction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "804d53b0df71a966ae5591efcb73293d34d9eb94b3a09a699e26e64d2b462b8a",
+  "repository": "lean4human/L4H-20261210-015236-9636-BlowUpMatchingAdjacencyTransfer",
+  "reviewer_operation": "site-review-yuizuxfthcJeI-qeVOj6EBTusC3BHGbx3j2mfEpM-cY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five anchored obligations cover the complete registered assertion in the frozen README and Target.lean. They account for the finite graph and chosen vertex, integral adjacency support, positive multiplicity and pairing, repeated matching perturbation, and the positive-time squared-modulus equality for each clone. The source question is the final question of §11 of arXiv:2504.11585v1. The uniform perturbation and adjacency support are the interpretation registered in issue #22707. Theorem 10 supplies the Laplacian comparison, including its local matching and unmatched-clone periodicity clauses.",
+  "source_digest": "e3c69ddfe163db4a3f945d44ec9bc67b59abfe274b592dda64b94331cfcc8558",
+  "target_id": "proposition"
+}

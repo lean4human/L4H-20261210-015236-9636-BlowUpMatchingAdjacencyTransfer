@@ -24,6 +24,30 @@
           "value": "该问题考察单个顶点邻接特征值支撑的整数性，能否保证在膨胀图中统一加入完美匹配后发生完美态转移。"
         }
       },
+      "review": {
+        "boundary_cases": "A chosen v forces positive base order. The target explicitly excludes n = 0 and the first positive admissible n is 4. Fixed-point-freeness specifies distinct endpoints, and the target permits an isolated chosen vertex.",
+        "correspondence": {
+          "conclusion": "For every clone index, the adjacency propagator entry pairing that clone of v with its matched partner has squared modulus one at positive time π/2.",
+          "correspondence": "Hermitian eigenspaces give the equivalence of eigenprojection support and the nonzero-coordinate test. The coordinate swap preserves matrix entries after relabeling. Symmetry and unitarity of the propagator give the equivalence with the phase-vector form in equation (1).",
+          "definitions": "The blow-up adjacency from §2 is expressed in vertex-first coordinates. The repeated perfect matching is added via an identity Kronecker factor. The projection definition in §3 applies to adjacency eigenspaces in this reading.",
+          "hypotheses": "The selected vertex has integral adjacency eigenvalue support. The clone count is positive and divisible by four. The same arbitrary fixed-point-free involution is used in each clone set.",
+          "reviewer": "site-review-yuizuxfthcJeI-qeVOj6EBTusC3BHGbx3j2mfEpM-cY",
+          "scope": "This is the registered uniform perfect-matching instance of the paper’s appropriate-matching question, including disconnected base graphs as in the fixed result. The single-clone-set and unmatched-vertex clauses of a literal adjacency analogue, and the independent WHD question, are outside this target.",
+          "source_statement": "The final question of §11, printed and PDF p. 22, asks whether an appropriate matching makes the adjacency analogue of Theorem 10 possible when four divides the clone count. The reviewed statement uses the explicit construction registered in issue #22707."
+        },
+        "dependencies": "The frozen target imports Mathlib. The source comparison uses arXiv:2504.11585v1 §§1–3, Theorem 10 and §11, plus the construction in issue #22707. The separate proof reference is the fixed TrureTuring result at the revision recorded in the publication references.",
+        "domains": "Finite simple undirected graphs are indexed by Fin m, clone indices by Fin n, eigenvalues by ℝ, eigenvectors by ℂ-valued functions, and integral support by equality to a cast integer.",
+        "evidence": {
+          "audit_sha256": "97f792512f830e920b726b119fe6685e1fe156d4867e480b9d97f0daf975b0c2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "804d53b0df71a966ae5591efcb73293d34d9eb94b3a09a699e26e64d2b462b8a"
+        },
+        "nonvacuity": "Use K₂ with either endpoint, n = 4, and ρ = (0 1)(2 3). This satisfies the graph, support, divisibility and matching conditions.",
+        "preparer": "site-publication-16c1a90c09d6fdcd41bd7f871b4dfcc7df2aa750",
+        "reviewer": "site-review-yuizuxfthcJeI-qeVOj6EBTusC3BHGbx3j2mfEpM-cY",
+        "source_sha256": "e3c69ddfe163db4a3f945d44ec9bc67b59abfe274b592dda64b94331cfcc8558",
+        "target_digest": "a58ad9ada018c6f477a3f12053486c31062ea3dd0e65e6a1a70f088056cf174a"
+      },
       "source": {
         "authors": [
           "Hermie Monterde",
@@ -36,7 +60,7 @@
         "revision": "16c1a90c09d6fdcd41bd7f871b4dfcc7df2aa750",
         "sha256": "e3c69ddfe163db4a3f945d44ec9bc67b59abfe274b592dda64b94331cfcc8558"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a58ad9ada018c6f477a3f12053486c31062ea3dd0e65e6a1a70f088056cf174a"
     }
   }
